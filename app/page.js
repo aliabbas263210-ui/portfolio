@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { ArrowRight, CheckCircle, Download, Mail, Menu, Moon, Sun, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CheckCircle, Download, Mail, Menu, Moon, Send, Sun, X } from "lucide-react";
 
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -418,9 +418,10 @@ export default function Home() {
             </label>
             <div className="mt-5 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-xs text-[var(--text-muted)]">Your name, email, and message are stored so Ali can reply. Please don&apos;t include sensitive information.</p>
-              <button type="submit" className="btn btn-primary px-6" disabled={isSubmitting}>
-                <Mail size={18} className="mr-2" aria-hidden="true" />
-                {isSubmitting ? "Sending..." : "Send message"}
+              <button type="submit" className="btn btn-primary btn-send px-6" disabled={isSubmitting} aria-busy={isSubmitting}>
+                <Send size={17} aria-hidden="true" />
+                <span>{isSubmitting ? "Sending..." : "Send message"}</span>
+                {!isSubmitting && <ArrowRight size={16} aria-hidden="true" />}
               </button>
             </div>
             {contactStatus && (
@@ -431,8 +432,10 @@ export default function Home() {
           </form>
 
           <div className="flex flex-col items-center gap-6 mb-12">
-            <a href="mailto:ali.abbas263210@gmail.com" className="btn btn-outline px-8">
-              <Mail size={18} className="mr-2" aria-hidden="true" /> Email directly
+            <a href="mailto:ali.abbas263210@gmail.com" className="btn btn-email">
+              <span className="email-icon"><Mail size={18} aria-hidden="true" /></span>
+              <span>Email directly</span>
+              <ArrowUpRight className="email-arrow" size={17} aria-hidden="true" />
             </a>
             <a href="/resume" className="inline-flex items-center gap-2 font-semibold text-primary hover:underline">
               View résumé <ArrowRight size={16} aria-hidden="true" />
