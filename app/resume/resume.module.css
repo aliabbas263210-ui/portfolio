@@ -1,0 +1,268 @@
+.page {
+  min-height: 100vh;
+  padding: 2rem 1.25rem 4rem;
+  color: #172033;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.12), transparent 22rem),
+    #eef2f8;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  width: min(100%, 900px);
+  margin: 0 auto 1.25rem;
+}
+
+.backLink,
+.downloadLink {
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.backLink {
+  color: #334155;
+}
+
+.downloadLink {
+  border-radius: 0.6rem;
+  padding: 0.7rem 1rem;
+  color: #fff;
+  background: #2563eb;
+}
+
+.sheet {
+  width: min(100%, 900px);
+  min-height: 1120px;
+  margin: 0 auto;
+  padding: 3.5rem 3.75rem 2rem;
+  border-top: 6px solid #2563eb;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.13);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #dbe3ef;
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  color: #2563eb;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.header h1 {
+  margin: 0;
+  color: #101827;
+  font-size: clamp(2.4rem, 6vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+.role {
+  margin: 0.65rem 0 0.7rem;
+  color: #475569;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.email,
+.footer a {
+  color: #1d4ed8;
+  text-decoration: none;
+}
+
+.portrait {
+  flex: 0 0 auto;
+  border: 4px solid #eff6ff;
+  border-radius: 0.8rem;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.summary {
+  margin: 1.6rem 0 1.4rem;
+  padding: 1.1rem 1.25rem;
+  border-left: 3px solid #2563eb;
+  background: #f5f8ff;
+}
+
+.summary h2,
+.section h2 {
+  margin: 0 0 0.75rem;
+  color: #1d4ed8;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.summary p,
+.entry p {
+  margin: 0;
+  color: #475569;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(190px, 0.9fr);
+  gap: 2.25rem;
+}
+
+.section {
+  margin-top: 1.5rem;
+}
+
+.entry {
+  margin-top: 1rem;
+  padding-left: 0.85rem;
+  border-left: 2px solid #dbeafe;
+}
+
+.entryHeading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.entryHeading h3,
+.entry h3 {
+  margin: 0 0 0.25rem;
+  color: #172033;
+  font-size: 0.95rem;
+  font-weight: 750;
+}
+
+.entryHeading span {
+  flex: 0 0 auto;
+  color: #64748b;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.entry .institution {
+  margin-bottom: 0.25rem;
+  color: #334155;
+  font-weight: 650;
+}
+
+.entry .detail {
+  margin-top: 0.35rem;
+}
+
+.skillList,
+.strengthList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skillList li,
+.strengthList li {
+  position: relative;
+  padding-left: 0.9rem;
+  color: #475569;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.skillList li::before,
+.strengthList li::before {
+  position: absolute;
+  left: 0;
+  color: #2563eb;
+  content: "•";
+  font-weight: 800;
+}
+
+.footer {
+  margin-top: 2rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid #dbe3ef;
+  color: #64748b;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 1rem 0.75rem 2rem;
+  }
+
+  .sheet {
+    min-height: 0;
+    padding: 2rem 1.25rem;
+    border-radius: 0.75rem;
+  }
+
+  .header {
+    gap: 1rem;
+  }
+
+  .portrait {
+    width: 82px;
+    height: 104px;
+  }
+
+  .columns {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
+@media print {
+  .page {
+    min-height: 0;
+    padding: 0;
+    background: #fff;
+  }
+
+  .toolbar {
+    display: none;
+  }
+
+  .sheet {
+    width: 100%;
+    min-height: 0;
+    padding: 0;
+    border-top-width: 4px;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .columns {
+    gap: 1.5rem;
+  }
+
+  .section,
+  .entry {
+    break-inside: avoid;
+  }
+
+  .sheet a {
+    color: inherit;
+  }
+}
